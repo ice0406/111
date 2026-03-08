@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>祝老妈妇女节快乐</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: default;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #000;
+            overflow: hidden;
+            font-family: "Microsoft YaHei", sans-serif;
+            touch-action: manipulation;
+        }
+
+        #stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+        }
+
+        .page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #page1 {
+            display: flex;
+        }
+
+        .title {
+            position: absolute;
+            top: 60px;
+            font-size: 28px;
+            color: #ff69b4;
+            text-shadow: 0 0 15px #ff69b4, 0 0 30px #ff1493;
+            font-weight: bold;
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .title {
+                font-size: 42px;
+                top: 80px;
+            }
+        }
+
+        .love-btn {
+            width: 160px;
+            height: 140px;
+            background: #ff69b4;
+            border: none;
+            border-radius: 50% 50% 40% 40%;
+            position: relative;
+            box-shadow:
+                0 8px 0 #d14787,
+                0 15px 20px rgba(255, 105, 180, 0.4),
+                inset 0 -8px 12px rgba(255, 255, 255, 0.3);
+            transition: all 0.15s ease;
+            cursor: pointer;
+        }
+
+        @media (min-width: 768px) {
+            .love-btn {
+                width: 180px;
+                height: 160px;
+            }
+        }
+
+        .love-btn:active {
+            transform: translateY(8px);
+            box-shadow:
+                0 3px 0 #d14787,
+                0 8px 12px rgba(255, 105, 180, 0.3);
+        }
+
+        .back-btn {
+            position: absolute;
+            bottom: 30px;
+            right: 25px;
+            padding: 10px 20px;
+            background: rgba(255, 105, 180, 0.85);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-size: 16px;
+            box-shadow: 0 0 10px #ff69b4;
+            cursor: pointer;
+            transition: 0.3s;
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .back-btn {
+                bottom: 40px;
+                right: 50px;
+                padding: 12px 24px;
+                font-size: 18px;
+            }
+        }
+
+        .back-btn:hover {
+            background: #ff1493;
+        }
+
+        .photo {
+            width: 260px;
+            height: 330px;
+            border: 6px solid #ff69b4;
+            border-radius: 12px;
+            box-shadow: 0 0 25px #ff69b4;
+            opacity: 0;
+            transform: translateY(-40px);
+            transition: all 1.3s ease;
+            object-fit: cover;
+            margin-bottom: 40px;
+        }
+
+        @media (min-width: 768px) {
+            .photo {
+                width: 380px;
+                height: 480px;
+                border: 8px solid #ff69b4;
+            }
+        }
+
+        /* 真实信封样式 */
+        .envelope {
+            width: 240px;
+            height: 150px;
+            background: #ffd1dc;
+            position: relative;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 1.3s ease;
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.4);
+            border-radius: 8px;
+        }
+
+        @media (min-width: 768px) {
+            .envelope {
+                width: 280px;
+                height: 180px;
+            }
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: #ffbed0;
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            z-index: 2;
+        }
+
+        .envelope::after {
+            content: '点击查看';
+            position: absolute;
+            top: 60%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 18px;
+            color: #ff4081;
+            font-weight: bold;
+            z-index: 3;
+        }
+
+        @media (min-width: 768px) {
+            .envelope::after {
+                font-size: 22px;
+            }
+        }
+
+        .letter {
+            position: absolute;
+            bottom: 120px;
+            width: 260px;
+            height: 360px;
+            background: #fff;
+            color: #333;
+            padding: 30px 20px;
+            font-size: 17px;
+            line-height: 1.8;
+            text-align: left;
+            border-radius: 8px;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+            opacity: 0;
+            transform: translateY(80px) scale(0.9);
+            transition: all 1.8s ease;
+            z-index: 20;
+            display: none;
+            white-space: pre-line;
+        }
+
+        @media (min-width: 768px) {
+            .letter {
+                width: 320px;
+                height: 420px;
+                padding: 40px 30px;
+                font-size: 20px;
+                line-height: 2;
+            }
+        }
+
+        .show {
+            opacity: 1 !important;
+            transform: translateY(0) scale(1) !important;
+        }
+
+        .hide {
+            opacity: 0 !important;
+            transform: scale(0.8) !important;
+            pointer-events: none !important;
+            transition: all 0.8s ease !important;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(calc(100vh + 100px)) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="stars"></canvas>
+
+    <div id="page1" class="page">
+        <div class="title">祝老妈妇女节快乐</div>
+        <button class="love-btn" id="loveBtn"></button>
+    </div>
+
+    <div id="page2" class="page">
+        <img class="photo" id="photo" src="C:\Users\20133\Desktop\3.8妇女节\2f61cdc52e4d662a794161ad8e860f9e.jpg">
+        <div class="envelope" id="envelope"></div>
+        <div class="letter" id="letter">
+亲爱的老妈：
+今天是三八妇女节，
+感谢你一直以来的付出与陪伴。
+您辛苦了，愿老妈永远健康、美丽、开心，
+被岁月温柔以待。
+爱你老妈！❤️
+
+---------爱你的儿子 2026.3.8
+        </div>
+        <button class="back-btn" id="backToPage1">返回上一页</button>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('stars');
+        const ctx = canvas.getContext('2d');
+        let w = window.innerWidth, h = window.innerHeight;
+        canvas.width = w;
+        canvas.height = h;
+
+        const stars = [];
+        for (let i = 0; i < 700; i++) {
+            stars.push({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: Math.random() * 1.4,
+                a: Math.random()
+            })
+        }
+
+        let starFrame = 0;
+        function drawStars() {
+            if (starFrame % 2 === 0) {
+                ctx.clearRect(0, 0, w, h);
+                ctx.fillStyle = '#fff';
+                stars.forEach(s => {
+                    ctx.globalAlpha = s.a;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+            }
+            starFrame++;
+            requestAnimationFrame(drawStars);
+        }
+        drawStars();
+
+        class Firework {
+            constructor() {
+                this.x = Math.random() * w;
+                this.y = Math.random() * h / 2;
+                this.particles = [];
+                for (let i = 0; i < 50; i++) {
+                    this.particles.push({
+                        x: this.x, y: this.y,
+                        vx: (Math.random() - 0.5) * 7,
+                        vy: (Math.random() - 0.5) * 7,
+                        life: 90,
+                        type: 'dot'
+                    })
+                }
+            }
+
+            draw() {
+                this.particles.forEach(p => {
+                    if (p.life <= 0) return;
+                    ctx.globalAlpha = p.life / 90;
+                    ctx.fillStyle = `hsl(${Math.random() * 360}, 100%, 70%)`;
+
+                    if (p.type === 'heart') {
+                        ctx.font = '18px Arial';
+                        ctx.fillText('❤️', p.x, p.y);
+                    } else if (p.type === 'rainbow') {
+                        ctx.font = '18px Arial';
+                        ctx.fillText('🌈', p.x, p.y);
+                    } else if (p.type === 'candy') {
+                        ctx.font = '18px Arial';
+                        ctx.fillText('🍬', p.x, p.y);
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.09;
+                    p.life -= 0.8;
+                })
+            }
+        }
+
+        let fireworks = [];
+        setInterval(() => fireworks.push(new Firework()), 1400);
+
+        let fireworkFrame = 0;
+        function animateFireworks() {
+            if (fireworkFrame % 2 === 0) {
+                fireworks.forEach(f => f.draw());
+            }
+            fireworkFrame++;
+            requestAnimationFrame(animateFireworks);
+        }
+        animateFireworks();
+
+        canvas.addEventListener('click', (e) => {
+            fireworks.forEach(f => {
+                f.particles.forEach(p => {
+                    const dx = p.x - e.clientX;
+                    const dy = p.y - e.clientY;
+                    if (Math.sqrt(dx * dx + dy * dy) < 28) {
+                        p.type = ['heart', 'rainbow', 'candy'][Math.floor(Math.random() * 3)];
+                    }
+                })
+            })
+        })
+
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+        const loveBtn = document.getElementById('loveBtn');
+        const backBtn = document.getElementById('backToPage1');
+        const photo = document.getElementById('photo');
+        const envelope = document.getElementById('envelope');
+        const letter = document.getElementById('letter');
+
+        loveBtn.addEventListener('click', () => {
+            createFallingHearts();
+            setTimeout(() => {
+                page1.style.display = 'none';
+                page2.style.display = 'flex';
+                backBtn.style.display = 'block';
+                setTimeout(() => photo.classList.add('show'), 400);
+                setTimeout(() => envelope.classList.add('show'), 1000);
+            }, 1800);
+        })
+
+        envelope.addEventListener('click', () => {
+            envelope.classList.add('hide');
+            letter.style.display = 'block';
+            setTimeout(() => letter.classList.add('show'), 200);
+        })
+
+        backBtn.addEventListener('click', () => {
+            page2.style.display = 'none';
+            page1.style.display = 'flex';
+            backBtn.style.display = 'none';
+            photo.classList.remove('show');
+            envelope.classList.remove('show', 'hide');
+            letter.classList.remove('show');
+            letter.style.display = 'none';
+        })
+
+        function createFallingHearts() {
+            const count = w < 768 ? 30 : 50;
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.innerText = '❤️';
+                heart.style.cssText = `
+                    position: fixed;
+                    left: ${Math.random() * 100}vw;
+                    top: -50px;
+                    font-size: ${16 + Math.random() * 16}px;
+                    animation: fall ${2.2 + Math.random() * 2.5}s linear forwards;
+                    z-index: 100;
+                    pointer-events: none;
+                `;
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 5000);
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            w = window.innerWidth;
+            h = window.innerHeight;
+            canvas.width = w;
+            canvas.height = h;
+        })
+    </script>
+</body>
+</html>
